@@ -1,0 +1,42 @@
+sequenceDiagram
+    title Polarion - JIRA Integration via Lynxwork
+
+    box IT Zone - Engineer's PC
+        participant Browser as Employee Browser
+        participant PolarionClient as Polarion Client
+        participant JiraClient as Jira Client
+    end
+
+    box BBP Local Security Domain
+        participant PolarionALM as Polarion ALM
+        participant Lynxwork as Lynxwork JIRA OSLC Gateway
+    end
+
+    box Internet - AWS Cloud (Amazon)
+        participant JiraServer as Jira Digital (Atlassian Platform)
+    end
+
+    rect rgb(255, 255, 224)
+        Note over PolarionClient, JiraServer: Case 1: Polarion to JIRA with Lynxwork as tierce server<br/>[POLARION SERVER] ⇔ OSLC ⇔ [CLIENT POLARION] ⇔ OSLC ⇔ [LYNXWORK SERVER] ⇔ REST ⇔ [CLIENT JIRA] ← REST ← [JIRA SERVER]
+    end
+
+    PolarionClient->>PolarionALM: SSO
+    PolarionClient->>PolarionALM: OSLC
+    PolarionClient->>PolarionALM: OSLC
+
+    JiraClient->>PolarionALM: SSO
+    PolarionALM->>Lynxwork: OSLC
+    JiraClient->>JiraServer: HTTPS & REST
+
+    PolarionClient->>PolarionALM: OSLC
+    PolarionALM-->>Lynxwork: OSLC
+
+    rect rgb(255, 255, 224)
+        Note over PolarionClient, JiraServer: Case 2: JIRA to Polarion, direct link with Lynxwork Plugin<br/>[JIRA SERVER] → REST → [CLIENT JIRA] ⇔ OSLC ⇔ [CLIENT POLARION] → OSLC → [POLARION SERVER]
+    end
+
+    PolarionClient->>PolarionALM: SSO
+    JiraClient->>PolarionALM: SSO
+    JiraClient->>JiraServer: HTTPS & REST
+    JiraServer-->>JiraServer: HTTPS & REST
+    PolarionClient->>PolarionALM: OSLC

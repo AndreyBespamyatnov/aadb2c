@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-05-21T13:48:00.000Z" agent="Cursor Cloud Agent" version="21.0.0">
+  <diagram id="polarion-jira-integration" name="Polarion-JIRA Integration">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- IT Zone Box -->
+        <mxCell id="zone_it" value="IT Zone - Engineer's PC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;fontStyle=1;fontSize=12;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="300" height="860" as="geometry" />
+        </mxCell>
+
+        <!-- BBP Local Security Domain Box -->
+        <mxCell id="zone_bbp" value="BBP Local Security Domain" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;fontStyle=1;fontSize=12;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="340" y="20" width="400" height="860" as="geometry" />
+        </mxCell>
+
+        <!-- Internet / AWS Cloud Box -->
+        <mxCell id="zone_aws" value="Internet - AWS Cloud (Amazon)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;verticalAlign=top;fontStyle=1;fontSize=12;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="760" y="20" width="300" height="860" as="geometry" />
+        </mxCell>
+
+        <!-- Components -->
+        <mxCell id="browser" value="Employee&#xa;Browser" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="80" y="60" width="120" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="polarion_client_1" value="Polarion&#xa;Client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="80" y="140" width="120" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="jira_client_1" value="Jira&#xa;Client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="80" y="280" width="120" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="polarion_client_2" value="Polarion&#xa;Client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="80" y="380" width="120" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="polarion_alm" value="Polarion ALM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="380" y="60" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lynxwork" value="Lynxwork JIRA&#xa;OSLC Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="560" y="60" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="jira_server" value="Jira Digital&#xa;(Atlassian Platform)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="820" y="60" width="160" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Case 1 Title -->
+        <mxCell id="case1_title" value="Case 1: Polarion to JIRA with Lynxwork as tierce server&#xa;[POLARION SERVER] &lt;=&gt; OSLC &lt;=&gt; [CLIENT POLARION] &lt;=&gt; OSLC &lt;=&gt; [LYNXWORK SERVER] &lt;=&gt; REST &lt;=&gt; [CLIENT JIRA] ← REST ← [JIRA SERVER]" style="text;html=1;strokeColor=none;fillColor=#ffffcc;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="110" width="900" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Case 1 Arrows -->
+        <mxCell id="arrow1" value="SSO" style="endArrow=classic;html=1;strokeColor=#000000;" edge="1" parent="1" source="polarion_client_1" target="polarion_alm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="arrow2" value="OSLC" style="endArrow=classic;html=1;strokeColor=#000000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="180" as="sourcePoint" />
+            <mxPoint x="450" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="arrow3" value="OSLC" style="endArrow=classic;html=1;strokeColor=#000000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="200" as="sourcePoint" />
+            <mxPoint x="450" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="arrow4" value="SSO" style="endArrow=classic;html=1;strokeColor=#000000;" edge="1" parent="1" source="jira_client_1" target="polarion_alm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="arrow5" value="OSLC" style="endArrow=classic;html=1;strokeColor=#000000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="290" as="sourcePoint" />
+            <mxPoint x="630" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="arrow6" value="HTTPS &amp; REST" style="endArrow=classic;html=1;strokeColor=#000000;" edge="1" parent="1" source="jira_client_1" target="jira_server">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="arrow7" value="OSLC" style="endArrow=classic;html=1;strokeColor=#000000;" edge="1" parent="1" source="polarion_client_2" target="polarion_alm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="arrow8" value="OSLC" style="endArrow=classic;html=1;strokeColor=#000000;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="400" as="sourcePoint" />
+            <mxPoint x="630" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Case 2 Title -->
+        <mxCell id="case2_title" value="Case 2: JIRA to Polarion, direct link with Lynxwork Plugin&#xa;[JIRA SERVER] → REST → [CLIENT JIRA] &lt;=&gt; OSLC &lt;=&gt; [CLIENT POLARION] → OSLC → [POLARION SERVER]" style="text;html=1;strokeColor=none;fillColor=#ffffcc;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=1;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="460" width="900" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Case 2 Components -->
+        <mxCell id="polarion_client_3" value="Polarion&#xa;Client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="80" y="520" width="120" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="jira_client_2" value="Jira&#xa;Client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="80" y="600" width="120" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="polarion_client_4" value="Polarion&#xa;Client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="80" y="720" width="120" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Case 2 Arrows -->
+        <mxCell id="arrow9" value="SSO" style="endArrow=classic;html=1;strokeColor=#000000;" edge="1" parent="1" source="polarion_client_3" target="polarion_alm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="arrow10" value="SSO" style="endArrow=classic;html=1;strokeColor=#000000;" edge="1" parent="1" source="jira_client_2" target="polarion_alm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="arrow11" value="HTTPS &amp; REST" style="endArrow=classic;html=1;strokeColor=#000000;" edge="1" parent="1" source="jira_client_2" target="jira_server">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="arrow12" value="HTTPS &amp; REST" style="endArrow=classic;html=1;strokeColor=#000000;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="820" y="680" as="sourcePoint" />
+            <mxPoint x="900" y="680" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="arrow13" value="OSLC" style="endArrow=classic;html=1;strokeColor=#000000;" edge="1" parent="1" source="polarion_client_4" target="polarion_alm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
